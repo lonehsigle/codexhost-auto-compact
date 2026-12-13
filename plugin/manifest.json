@@ -1,0 +1,26 @@
+{
+  "manifestVersion": 2,
+  "id": "context-check",
+  "version": "1.0.0",
+  "author": "lonehsigle",
+  "repository": "https://github.com/lonehsigle/codexhost-auto-compact",
+  "name": {
+    "zh-CN": "Codex 自动压缩配置助手",
+    "en": "Codex Auto-Compaction Setup"
+  },
+  "description": {
+    "zh-CN": "生成两行 TOML。手动备份、合并并重启后，由兼容的原生 Codex 引擎按固定 token 阈值管理上下文压缩。",
+    "en": "Generate two TOML lines. Back up and merge them manually, then restart to let a compatible native Codex engine manage compaction using a fixed token threshold."
+  },
+  "details": {
+    "zh-CN": "按窗口大小和比例换算，或直接输入 token 数。默认 80% 只用于换算，无法保证实际触发比例。插件只生成配置，不访问会话、文件或网络。\n\n请确认原生 Codex 支持两个键。手动备份引擎的 `config.toml`，合并两行一次，再重启 Host 和引擎。仅离线验证了配置读取，未测试真实对话。曾试装同 ID 原型的用户请先卸载原型再安装正式版。\n\n许可证 LGPL-3.0-only",
+    "en": "Use the Chinese-language page to convert a window size and percentage or enter a token count directly. The default 80% is for conversion only. Actual trigger timing varies. The page generates settings without accessing conversations, files or the network.\n\nCheck that native Codex supports both keys. Back up the engine's `config.toml`, merge the lines manually once and restart the Host and engine. Offline checks covered config loading only. No live conversations were tested. If you tried a prototype with this ID, uninstall it before installing this release.\n\nLicense LGPL-3.0-only"
+  },
+  "categories": ["tools", "workflow"],
+  "page": {
+    "apiVersion": 1,
+    "entry": "page.mjs",
+    "style": "page.css",
+    "title": { "zh-CN": "自动压缩配置", "en": "Auto-Compaction Setup" }
+  }
+}

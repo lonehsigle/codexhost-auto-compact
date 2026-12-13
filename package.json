@@ -1,0 +1,14 @@
+{
+  "name": "codexhost-auto-compact",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A CodexHost page that generates native Codex auto-compaction settings.",
+  "author": "lonehsigle",
+  "license": "LGPL-3.0-only",
+  "repository": "https://github.com/lonehsigle/codexhost-auto-compact",
+  "engines": { "node": ">=24.2.0" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/plugin.test.mjs"
+  }
+}

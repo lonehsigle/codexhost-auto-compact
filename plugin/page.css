@@ -1,0 +1,44 @@
+.compaction {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 42px) 18px 60px;
+  font: 14px/1.65 system-ui, sans-serif;
+  color: var(--cx-page-text, CanvasText);
+  overflow-wrap: anywhere;
+  --line: var(--cx-page-border, color-mix(in srgb, currentColor 20%, transparent));
+}
+.compaction * { box-sizing: border-box; }
+.compaction small, .compaction footer, .compaction span, .compaction section p {
+  color: var(--cx-page-text-muted, currentColor);
+  font-size: 13px;
+}
+.compaction h1 { font-size: 26px; margin: 3px 0; }
+.compaction h2 { font-size: 17px; margin: 24px 0 8px; }
+.compaction p { margin: 6px 0 14px; }
+.compaction section {
+  background: var(--cx-page-surface, Canvas);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin: 20px 0;
+  padding: clamp(14px, 3vw, 24px);
+}
+.compaction section div:not([hidden]) { display: flex; gap: 14px; flex-wrap: wrap; }
+.compaction label { display: block; flex: 1 1 160px; min-width: 0; font-weight: 550; }
+.compaction :is(input, select, textarea, button) {
+  font: inherit;
+  color: inherit;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  background: var(--cx-page-bg, Canvas);
+}
+.compaction :is(input, select, textarea) { width: 100%; margin: 5px 0 10px; }
+.compaction textarea { font: 13px/1.8 ui-monospace, monospace; resize: vertical; }
+.compaction output { display: block; margin: 6px 0 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.compaction button { background: #126555; color: white; border-color: transparent; cursor: pointer; margin-right: 12px; }
+.compaction button:hover { background: #0c5244; }
+.compaction button:disabled { opacity: .45; cursor: default; }
+.compaction :focus-visible { outline: 2px solid var(--cx-page-accent, #22927c); outline-offset: 2px; }
+.compaction ol { padding-left: 1.45em; margin: 0; }
+.compaction li { margin-bottom: 8px; }
+.compaction footer { padding-top: 14px; border-top: 1px solid var(--line); }

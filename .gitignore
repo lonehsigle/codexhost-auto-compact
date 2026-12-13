@@ -1,0 +1,5 @@
+/dist/
+/.build-*/
+/.verify-engine-*/
+/node_modules/
+.DS_Store
