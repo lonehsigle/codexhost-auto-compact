@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 import { generate } from './plugin/page.mjs'
+import { choose, service } from './plugin/backend.mjs'
 
 assert.equal(process.platform, 'darwin', 'Offline verification uses macOS sandbox-exec')
 const binary = process.argv[2] ?? '/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex'
@@ -83,7 +84,16 @@ console.log('PASS engine schema', full.description)
 const validate = [...defaults, 'app-server', '--strict-config', '--print-startup-config']
 const file = join(configHome, 'config.toml')
 const snippet = generate({ mode: 'percent', windowSize: '272000', percent: '80' }).snippet + '\n'
-writeFileSync(file, snippet)
+const invoke = service(home)
+const direct = invoke('locate')
+assert.equal(direct.path, join(fallback, 'config.toml'))
+assert.equal(choose(home, configHome), file)
+const { target } = invoke('locate')
+const preview = () => invoke('preview', { target })
+const apply = limit => invoke('apply', { target, revision: preview().revision, limit })
+const undo = () => invoke('undo', { target, revision: preview().revision })
+assert.equal(apply('217600').result, 'applied')
+assert.equal(readFileSync(file, 'utf8'), snippet)
 assert.ok(JSON.parse(run(validate)).appServerVersion)
 const result = await readConfig()
 assert.equal(result.config[key], 217600)
@@ -92,6 +102,23 @@ assert.equal(result.config.model_context_window, null)
 assert.equal(result.origins[key].name.type, 'user')
 assert.equal(result.origins[key].name.file, file)
 console.log('PASS config/read custom CODEX_HOME, user layer, 217600 total')
+assert.equal(undo().result, 'undone')
+const absent = await readConfig()
+assert.equal(absent.config[key], null)
+assert.equal(absent.config[scope], null)
+const before = `${key} = 132_000 # preserve\r\n${scope} = 'body_after_prefix'\r\n[features]\r\n`
+writeFileSync(file, before)
+assert.equal(apply('197000').result, 'applied')
+const replaced = await readConfig()
+assert.equal(replaced.config[key], 197000)
+assert.equal(replaced.config[scope], 'total')
+assert.equal(undo().result, 'undone')
+assert.equal(readFileSync(file, 'utf8'), before)
+const prior = await readConfig()
+assert.equal(prior.config[key], 132000)
+assert.equal(prior.config[scope], 'body_after_prefix')
+assert.equal(apply('217600').result, 'applied')
+console.log('PASS backend create, replace, undo to absence and undo to 132000 body_after_prefix')
 
 const flags = await readConfig({ flags: ['-c', `${key}=142000`] })
 assert.equal(flags.config[key], 142000)

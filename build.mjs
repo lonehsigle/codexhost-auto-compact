@@ -17,13 +17,16 @@ assert.equal(manifest.page.entry, 'page.mjs')
 assert.equal(manifest.page.style, 'page.css')
 
 using stage = mkdtempDisposableSync(join(root, '.build-'))
-const plugin = ['manifest.json', manifest.page.entry, manifest.page.style]
-const files = [...plugin, 'README.md', 'LICENSE', 'licenses/COPYING']
+assert.equal(manifest.backend.entry, 'backend.mjs')
+const plugin = ['manifest.json', manifest.page.entry, manifest.page.style, manifest.backend.entry, 'toml.mjs', 'setup.mjs']
+const files = [...plugin, 'README.md', 'LICENSE', 'licenses/COPYING.txt']
 const timestamp = new Date('2000-01-01T00:00:00Z')
 for (const name of files) {
   const destination = join(stage.path, name)
   mkdirSync(dirname(destination), { recursive: true })
-  writeFileSync(destination, read(plugin.includes(name) ? `plugin/${name}` : name))
+  const bytes = read(plugin.includes(name) ? `plugin/${name}` : name.replace('COPYING.txt', 'COPYING'))
+  if (name.endsWith('.mjs')) assert.doesNotMatch(bytes.toString(), /\beval\s*\(|\bnew\s+Function\b|\bchild_process\b/)
+  writeFileSync(destination, bytes)
   chmodSync(destination, 0o644)
   utimesSync(destination, timestamp, timestamp)
 }
@@ -34,6 +37,8 @@ execFileSync('zip', ['-X', '-q', temporary, ...files], {
   cwd: stage.path, env: { PATH: process.env.PATH, COPYFILE_DISABLE: '1', TZ: 'UTC' }
 })
 execFileSync('unzip', ['-tq', temporary])
+assert.deepEqual(execFileSync('unzip', ['-Z1', temporary], { encoding: 'utf8' }).trim().split('\n'), files)
+for (const name of files) assert.deepEqual(execFileSync('unzip', ['-p', temporary, name]), readFileSync(join(stage.path, name)))
 mkdirSync(join(root, 'dist'), { recursive: true })
 renameSync(temporary, join(root, output))
 console.log(createHash('sha256').update(read(output)).digest('hex'), output)

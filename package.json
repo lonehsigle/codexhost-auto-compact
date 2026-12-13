@@ -1,8 +1,8 @@
 {
   "name": "codexhost-auto-compact",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "A CodexHost page that generates native Codex auto-compaction settings.",
+  "description": "Preview, apply and undo native Codex auto-compaction settings on a confirmed Host.",
   "author": "lonehsigle",
   "license": "LGPL-3.0-only",
   "repository": "https://github.com/lonehsigle/codexhost-auto-compact",
